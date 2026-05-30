@@ -1,0 +1,11 @@
+## 2024-05-23 - Message Differentiation and Temporal Context
+**Learning:** In chat interfaces, adding timestamps provides necessary context for conversation history, and using `.sr-only` labels for inputs improves accessibility without cluttering the UI. Reactive button states (disabling when input is empty) prevent user errors and provide clear interaction feedback.
+**Action:** Always implement timestamps to help users track the flow of conversation and use semantic accessibility patterns for all input fields.
+
+## 2024-05-24 - Dark Mode Support for Accessibility and Comfort
+**Learning:** Implementing dark mode support using CSS variables allows for a clean, maintainable theme system that respects user system preferences. This improves accessibility for users with light sensitivity and reduces eye strain in low-light environments.
+**Action:** Use CSS variables for theme-dependent colors and maintain descriptive naming conventions to ensure code quality while enhancing user experience with multi-theme support.
+
+## 2024-05-26 - Contrast and Maintainability in Minimal UIs
+**Learning:** When working with strict size constraints, it's vital not to sacrifice code maintainability (like using one-liners for complex logic) or accessibility (like color contrast). WCAG AA requires 4.5:1 contrast for normal text.
+**Action:** Prioritize semantic structure and accessibility over extreme code density. Use CSS variables to manage complex theme contrast requirements.
