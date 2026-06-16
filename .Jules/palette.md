@@ -1,0 +1,63 @@
+## 2024-05-23 - Message Differentiation and Temporal Context
+**Learning:** In chat interfaces, adding timestamps provides necessary context for conversation history, and using `.sr-only` labels for inputs improves accessibility without cluttering the UI. Reactive button states (disabling when input is empty) prevent user errors and provide clear interaction feedback.
+**Action:** Always implement timestamps to help users track the flow of conversation and use semantic accessibility patterns for all input fields.
+
+## 2024-05-24 - Dark Mode Support for Accessibility and Comfort
+**Learning:** Implementing dark mode support using CSS variables allows for a clean, maintainable theme system that respects user system preferences. This improves accessibility for users with light sensitivity and reduces eye strain in low-light environments.
+**Action:** Use CSS variables for theme-dependent colors and maintain descriptive naming conventions to ensure code quality while enhancing user experience with multi-theme support.
+
+## 2024-05-26 - Contrast and Maintainability in Minimal UIs
+**Learning:** When working with strict size constraints, it's vital not to sacrifice code maintainability (like using one-liners for complex logic) or accessibility (like color contrast). WCAG AA requires 4.5:1 contrast for normal text.
+**Action:** Prioritize semantic structure and accessibility over extreme code density. Use CSS variables to manage complex theme contrast requirements.
+
+## 2024-05-31 - Smart Scrolling and Navigation Shortcuts
+**Learning:** In long chat histories, force-scrolling to bottom on every message can be disruptive if the user is reviewing previous messages. Implementing "Smart Scroll" (conditional on current scroll position) and a "New Message" indicator provides a much smoother experience. Global keyboard shortcuts like '/' for focusing input significantly improve power-user efficiency.
+**Action:** Use conditional scrolling logic and non-intrusive notifications for async content updates. Ensure artifacts like logs and test results are excluded from the codebase.
+
+## 2024-06-02 - Advanced Accessibility and Unread Context
+**Learning:** Enhancing "New Message" notifications with a specific unread count provides better context for users reviewing history. Using semantic `<time>` elements with `datetime` attributes ensures timestamps are machine-readable and accessible. Providing an `Escape` key shortcut to blur inputs and respecting `prefers-reduced-motion` settings are essential micro-UX touches for power users and users with motion sensitivities.
+**Action:** Always aim for semantic HTML (like `<time>`) and implement standard focus-management shortcuts (like `Escape` to blur) alongside motion-safe CSS.
+
+## 2026-06-04 - Newline Preservation and Destructive Action UX
+**Learning:** In chat interfaces, users often expect multi-line input to be preserved in the message display. Using `white-space: pre-wrap` is a simple yet high-impact micro-UX win for readability. For destructive actions like clearing chat history, a "click-to-confirm" pattern (changing the button state in-place) provides a smooth, non-intrusive alternative to browser-native `confirm()` dialogs.
+**Action:** Implement `white-space: pre-wrap` for message containers and use timeout-based confirmation toggles for secondary actions.
+
+## 2026-06-05 - Rich Text and Developer-Centric UX
+**Learning:** AI chatbots are frequently used for technical tasks. Supporting rich text (links, inline code, and code blocks) is a crucial micro-UX improvement that significantly enhances readability and utility. Using safe DOM manipulation (document.createElement) to parse these patterns avoids the security risks of innerHTML while maintaining a lightweight implementation.
+**Action:** Always provide semantic styling for code and links in chat interfaces, ensuring they are accessible and visually distinct in all themes.
+
+## 2024-06-06 - Dynamic Tab Notifications for Async Context
+**Learning:** Users multi-tasking in different tabs lose context of a conversation's progress. Adding a dynamic unread count to the document title (e.g., "(1) Ai_ChatBot") provides a passive but effective notification. Combining this with the 'visibilitychange' API ensures the count is cleared as soon as the user returns to the active conversation, maintaining a "smart" and non-distracting UI.
+**Action:** Use document.title and Page Visibility API to provide subtle notifications for backgrounded or scrolled-away updates.
+
+## 2024-06-07 - Input Constraints and Real-time Feedback
+**Learning:** Providing a character counter and hard limit on text areas prevents user frustration from silent failures or unexpectedly truncated messages. Visual cues (like changing the counter color) as a user approaches the limit provide immediate, actionable feedback.
+**Action:** Always implement character counters with visual "near-limit" states for length-restricted inputs.
+
+## 2026-06-08 - Code Block Copy and Language Sanitization
+**Learning:** For technical chat interfaces, message-level copying often captures too much (like buttons or metadata), while block-level copying is more precise. Stripping language identifiers (e.g., `js`) from markdown blocks is essential for clean copying. Using `cloneNode` and `remove()` is a safe way to sanitize text for the clipboard without affecting the live UI.
+**Action:** Implement precise block-level copy buttons for code and sanitize extracted text to ensure a "clean" clipboard experience for developers.
+
+## 2026-06-09 - Textarea Overflow and Cursor Visibility
+**Learning:** In auto-expanding textareas with a `max-height`, using `overflow-y: hidden` makes text inaccessible once the limit is reached. Switching to `overflow-y: auto` and ensuring `scrollTop` is updated to the `scrollHeight` during input ensures the cursor and new content always remain visible to the user.
+**Action:** Always enable vertical scrolling and manage `scrollTop` in textareas that have a fixed `max-height` to prevent content from being hidden.
+
+## 2024-06-10 - Interactive Suggestions and Focused Accessibility
+**Learning:** For a "cold start" chat experience, providing interactive suggestion chips helps users understand the bot's capabilities immediately. From an accessibility standpoint, ensuring that global focus indicators are not suppressed by `outline: none` is critical for keyboard-only navigation.
+**Action:** Use interactive chips for initial prompts and always prioritize visible focus states for interactive elements.
+
+## 2026-06-11 - Semantic Formatting and Shortcut Discoverability
+**Learning:** Using semantic `<strong>` and `<em>` tags instead of `<b>` or `<i>` is better for screen readers and accessibility. Furthermore, keyboard shortcuts like '/' are much more useful when they are visually discoverable through subtle UI hints.
+**Action:** Always prioritize semantic HTML for text formatting and provide visual cues for non-obvious keyboard shortcuts.
+
+## 2026-06-12 - Dynamic Toast Navigation and ARIA Verbosity
+**Learning:** Repurposing unread message toasts as "Scroll to bottom" buttons improves navigation in long chat histories without adding UI clutter. Additionally, managing aria-live dynamically on character counters (only activating near the limit) significantly reduces screen reader noise for a better overall accessibility experience.
+**Action:** Use centralized UI update helpers to manage dual-purpose components and prioritize "quiet" aria-live states for frequently updated elements.
+
+## 2026-06-13 - Code Block Language Visibility
+**Learning:** When displaying code blocks in a technical chat interface, explicitly showing the programming language (e.g., "PYTHON", "JS") helps users quickly identify the context of the snippet. Using a low-opacity, uppercase label is a non-distracting way to provide this metadata.
+**Action:** Always include language tags for code blocks when the language identifier is available in the source markdown.
+
+## 2026-06-14 - Keyboard Scrollability and Reactive Scroll Anchoring
+**Learning:** For users who rely on keyboard navigation, scrollable containers like chat histories must be explicitly focusable using `tabindex="0"` and labeled with appropriate ARIA roles (e.g., `role="log"`). Furthermore, when UI elements like auto-expanding textareas change size, maintaining the scroll "anchor" at the bottom of the message window is critical to prevent the active conversation from jumping out of view.
+**Action:** Always ensure scrollable regions are keyboard-accessible and implement scroll-anchoring logic when parent layouts are dynamic.
